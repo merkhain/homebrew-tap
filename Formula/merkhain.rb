@@ -4,27 +4,27 @@
 class Merkhain < Formula
   desc "Durable, private, collaborative memory for coding agents"
   homepage "https://merkhain.com"
-  version "0.0.11"
+  version "0.0.12"
 
   on_macos do
     on_arm do
-      url "https://github.com/merkhain/releases/releases/download/v0.0.11/merkhain_0.0.11_darwin_arm64.tar.gz"
-      sha256 "58c66b0c766bec98da7ef172e73fe42f10afdbff688b7f869de72059e6284176"
+      url "https://github.com/merkhain/releases/releases/download/v0.0.12/merkhain_0.0.12_darwin_arm64.tar.gz"
+      sha256 "247e97ba03225c02e869eb33fe690eec3e201920a30b6304b4adc723dda1c277"
     end
     on_intel do
-      url "https://github.com/merkhain/releases/releases/download/v0.0.11/merkhain_0.0.11_darwin_amd64.tar.gz"
-      sha256 "879ea8fb2b488a7a649751dd7f9bf1bb41aeb44d4f27cc64f00a7328cc0c2ed2"
+      url "https://github.com/merkhain/releases/releases/download/v0.0.12/merkhain_0.0.12_darwin_amd64.tar.gz"
+      sha256 "6f06d9a51684df0e6a1dbda73dcb11d70055ecc1bc1f1dc9fd363c40bef9fdf3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/merkhain/releases/releases/download/v0.0.11/merkhain_0.0.11_linux_arm64.tar.gz"
-      sha256 "23e00bd717b717f9dadaa48fcf6aa9601d399939442d38b921cbc88b46b7a56b"
+      url "https://github.com/merkhain/releases/releases/download/v0.0.12/merkhain_0.0.12_linux_arm64.tar.gz"
+      sha256 "e784ab70a3964ca31141b315da652ee1853bd2032a24dfb1933788713a8e31b4"
     end
     on_intel do
-      url "https://github.com/merkhain/releases/releases/download/v0.0.11/merkhain_0.0.11_linux_amd64.tar.gz"
-      sha256 "7c27dcf353bc5ba994cad4d1bd8f390d8f10aa47633e71237a68d943e8067092"
+      url "https://github.com/merkhain/releases/releases/download/v0.0.12/merkhain_0.0.12_linux_amd64.tar.gz"
+      sha256 "1b0f4ee80ed68d4c82ae4c7cccacb872e31f48f8ece5f6e2f0fcc9546f704fed"
     end
   end
 
@@ -42,6 +42,9 @@ class Merkhain < Formula
   service do
     run [opt_bin/"merkhain", "supervise", "local", "--install-path", opt_bin/"merkhain"]
     keep_alive successful_exit: false
+    # Without it launchd throttles the service's CPU and disk I/O, and the
+    # agents' hooks then wait for its database writes.
+    process_type :interactive
     environment_variables PATH: std_service_path_env
     log_path var/"log/merkhain-local.log"
     error_log_path var/"log/merkhain-local.log"
