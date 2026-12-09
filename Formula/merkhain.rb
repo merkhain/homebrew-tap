@@ -4,27 +4,27 @@
 class Merkhain < Formula
   desc "Durable, private, collaborative memory for coding agents"
   homepage "https://merkhain.com"
-  version "0.0.12"
+  version "0.0.13"
 
   on_macos do
     on_arm do
-      url "https://github.com/merkhain/releases/releases/download/v0.0.12/merkhain_0.0.12_darwin_arm64.tar.gz"
-      sha256 "247e97ba03225c02e869eb33fe690eec3e201920a30b6304b4adc723dda1c277"
+      url "https://github.com/merkhain/releases/releases/download/v0.0.13/merkhain_0.0.13_darwin_arm64.tar.gz"
+      sha256 "f261897fb6403ba6845069060425b7bdfb31475ce985869053f4bc45821e65fb"
     end
     on_intel do
-      url "https://github.com/merkhain/releases/releases/download/v0.0.12/merkhain_0.0.12_darwin_amd64.tar.gz"
-      sha256 "6f06d9a51684df0e6a1dbda73dcb11d70055ecc1bc1f1dc9fd363c40bef9fdf3"
+      url "https://github.com/merkhain/releases/releases/download/v0.0.13/merkhain_0.0.13_darwin_amd64.tar.gz"
+      sha256 "f12402e343a1c8537d9e7ab22793ff719f790870a27886136535650e30fc76bf"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/merkhain/releases/releases/download/v0.0.12/merkhain_0.0.12_linux_arm64.tar.gz"
-      sha256 "e784ab70a3964ca31141b315da652ee1853bd2032a24dfb1933788713a8e31b4"
+      url "https://github.com/merkhain/releases/releases/download/v0.0.13/merkhain_0.0.13_linux_arm64.tar.gz"
+      sha256 "d99f1d82ffad6557945628994cf10dd1627438101e9f603f6ab50a23374168c6"
     end
     on_intel do
-      url "https://github.com/merkhain/releases/releases/download/v0.0.12/merkhain_0.0.12_linux_amd64.tar.gz"
-      sha256 "1b0f4ee80ed68d4c82ae4c7cccacb872e31f48f8ece5f6e2f0fcc9546f704fed"
+      url "https://github.com/merkhain/releases/releases/download/v0.0.13/merkhain_0.0.13_linux_amd64.tar.gz"
+      sha256 "2901433303ac087e2af8e9e8c05de12c204f72a59f55bb94b88b1dcf78b64fed"
     end
   end
 
